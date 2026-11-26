@@ -130,21 +130,12 @@
         justify-content: center;
         gap: 6px 10px;
       }
-      .r-contact span:not(:last-child)::after {
-        content: "·";
-        margin-left: 10px;
-        color: var(--border);
-      }
       .r-contact a {
         color: var(--text-muted);
         text-decoration: none;
       }
       .r-contact a:hover {
         color: var(--accent);
-      }
-
-      .r-contact span:not(:last-child)::after {
-        content: none;
       }
 
       .dot-sep {
@@ -265,25 +256,16 @@
         color: var(--text-muted);
       }
 
-      .r-projects .r-entry p {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-top: 3px;
-      }
-
-      /* Print styles: this page is already light, so PDF output matches on-screen almost exactly.
-     We just strip the toolbar and page chrome so only the resume sheet prints. */
+      /* Print: compact layout so the resume fits on ONE page.
+         Toolbar, tip and key-term tags are hidden. */
       @media print {
         body {
           background: #fff;
           padding: 0;
+          line-height: 1.35;
         }
-        .resume-toolbar {
-          display: none;
-        }
-        .print-tip {
-          display: none;
-        }
+        .resume-toolbar,
+        .print-tip,
         .r-keyterms {
           display: none;
         }
@@ -294,8 +276,58 @@
           padding: 0;
           max-width: 100%;
         }
+        header.r-head {
+          padding-bottom: 10px;
+          margin-bottom: 12px;
+        }
+        header.r-head h1 {
+          font-size: 1.5rem;
+        }
+        .r-contact {
+          margin-top: 8px;
+        }
+        .r-links {
+          margin-top: 4px;
+        }
+        section.r-section {
+          margin-bottom: 12px;
+        }
+        .r-section h2 {
+          margin-bottom: 6px;
+        }
+        .r-summary {
+          font-size: 0.8rem;
+        }
+        .r-entry {
+          margin-bottom: 8px;
+        }
+        .r-entry-top h3 {
+          font-size: 0.9rem;
+        }
+        .r-entry-date {
+          font-size: 0.74rem;
+        }
+        .r-entry-sub {
+          font-size: 0.78rem;
+        }
+        .r-entry ul {
+          margin: 4px 0 0 16px;
+        }
+        .r-entry li {
+          font-size: 0.8rem;
+          margin-bottom: 1px;
+        }
+        .r-skills {
+          font-size: 0.8rem;
+        }
+        .r-skill-group {
+          margin-bottom: 2px;
+        }
+        .r-skill-group b {
+          font-size: 0.8rem;
+        }
         @page {
-          margin: 16mm 14mm;
+          margin: 10mm 12mm;
         }
       }
     </style>
@@ -316,18 +348,12 @@
       <header class="r-head">
         <h1>Sourabh Badgaiya</h1>
         <p class="r-role">Software Engineer | Full Stack Developer</p>
-        <!-- <p
-          class="r-role"
-          style="color: var(--text-muted); font-weight: 500; margin-top: 2px"
-        >
-          Python | Django | React.js | Next.js | Node.js | SQL
-        </p> -->
         <div class="r-contact">
           <span>sourabhbadgaiya273@gmail.com</span>
           <span class="dot-sep"></span>
           <span>+91-78983-47273</span>
           <span class="dot-sep"></span>
-          <span>Bhopal, M.P., India </span>
+          <span>Bhopal, M.P., India</span>
         </div>
         <div class="r-links">
           <a
@@ -341,15 +367,15 @@
             href="https://www.linkedin.com/in/sourabh-b-b48144169/"
             target="_blank"
             rel="noopener"
-            >LinkedIn
-          </a>
+            >LinkedIn</a
+          >
           <span class="r-links-sep">⌇</span>
           <a
             href="https://sourabhbadgaiya2.github.io/sourabh/"
             target="_blank"
             rel="noopener"
-            >Portfolio
-          </a>
+            >Portfolio</a
+          >
         </div>
       </header>
 
@@ -405,104 +431,12 @@
           <ul>
             <li>Developed AI-powered workflow interfaces using Next.js</li>
             <li>Integrated REST APIs with real-time communication</li>
-            <li>Improved performance through component optimization</li>
             <li>
               Containerized applications using Docker and supported CI/CD
               deployment workflows
             </li>
           </ul>
         </div>
-        <div class="r-entry">
-          <div class="r-entry-top">
-            <h3>
-              Full Stack Web TA — Sheriyans Coding School
-              <span class="r-keyterms">MERN Stack, Mentoring</span>
-            </h3>
-            <span class="r-entry-date">Jan 2025 — Mar 2025</span>
-          </div>
-          <p class="r-entry-sub">Internship</p>
-          <ul>
-            <li>
-              Assisted students with doubt resolution and guidance in the MERN
-              stack curriculum
-            </li>
-            <li>
-              Helped with debugging and project guidance for real-world projects
-            </li>
-            <li>Conducted code reviews for student submissions</li>
-          </ul>
-        </div>
-
-        <!-- <div class="r-entry">
-          <div class="r-entry-top">
-            <h3>
-              Full Stack Developer — Tacoza
-              <span class="r-keyterms">Next.js, DRF, PostgreSQL</span>
-            </h3>
-            <span class="r-entry-date">Client Project</span>
-          </div>
-          <p class="r-entry-sub">
-            Restaurant Management SaaS Platform · via Kaizen Young Consultants
-          </p>
-          <ul>
-            <li>
-              Developed responsive web applications using Next.js and Django
-              REST Framework (DRF)
-            </li>
-            <li>
-              Built REST APIs for orders, menu, subscriptions, users, and
-              inventory using PostgreSQL
-            </li>
-            <li>
-              Worked with Docker, Git, Postman, and optimized application
-              performance
-            </li>
-          </ul>
-        </div> -->
-        <!-- <div class="r-entry">
-          <div class="r-entry-top">
-            <h3>
-              Frontend Developer — AgenQ
-              <span class="r-keyterms">Next.js, Real-time APIs, Docker</span>
-            </h3>
-            <span class="r-entry-date">Nov 2025 — Present</span>
-          </div>
-          <p class="r-entry-sub">AI Product Assistant Platform · Canada</p>
-          <ul>
-            <li>Developed AI-powered workflow interfaces using Next.js</li>
-            <li>Integrated REST APIs with real-time communication</li>
-            <li>Improved performance through component optimization</li>
-            <li>
-              Containerized applications using Docker and supported CI/CD
-              deployment workflows
-            </li>
-          </ul>
-        </div>
-
-        <div class="r-entry">
-          <div class="r-entry-top">
-            <h3>
-              Full Stack Developer — Tacoza
-              <span class="r-keyterms">Next.js, DRF, PostgreSQL</span>
-            </h3>
-            <span class="r-entry-date">Client Project</span>
-          </div>
-          <p class="r-entry-sub">Restaurant Management SaaS Platform</p>
-          <ul>
-            <li>
-              Developed responsive web applications using Next.js and Django
-              REST Framework (DRF)
-            </li>
-            <li>
-              Built REST APIs for orders, menu, subscriptions, users, and
-              inventory using PostgreSQL
-            </li>
-            <li>
-              Worked with Docker, Git, Postman, and optimized application
-              performance
-            </li>
-          </ul>
-        </div> -->
 
         <div class="r-entry">
           <div class="r-entry-top">
@@ -514,16 +448,28 @@
           <p class="r-entry-sub">AI Fundraising OS</p>
           <ul>
             <li>
-              Built and owned both frontend and backend of an AI-powered
-              fundraising platform connecting founders and investors
+              Built frontend and backend of an AI fundraising platform for
+              founders and investors
             </li>
             <li>
               Developed deal flow tools, AI agent integrations, and
               community/event features
             </li>
+          </ul>
+        </div>
+
+        <div class="r-entry">
+          <div class="r-entry-top">
+            <h3>
+              Full Stack Web TA — Sheriyans Coding School
+              <span class="r-keyterms">MERN Stack, Mentoring</span>
+            </h3>
+            <span class="r-entry-date">Jan 2025 — Mar 2025 · Internship</span>
+          </div>
+          <ul>
             <li>
-              Designed REST APIs and MongoDB schema for scalable, multi-role
-              data handling
+              Mentored students in the MERN stack, resolved doubts, and
+              conducted code reviews
             </li>
           </ul>
         </div>
@@ -535,14 +481,6 @@
         <div class="r-entry">
           <div class="r-entry-top">
             <h3>Coaching Classes Platform — Full-Stack SaaS</h3>
-            <!-- <span class="r-entry-date"
-              ><a href="#" style="color: var(--accent); text-decoration: none"
-                >Live Demo
-                <span style="color: #c0392b; font-size: 0.7rem"
-                  >(add link)</span
-                ></a
-              ></span
-            > -->
           </div>
           <ul>
             <li>
@@ -558,10 +496,6 @@
               Dockerized and deployed to Azure App Service with GitHub Actions
               CI/CD, gated by automated tests
             </li>
-            <li>
-              Built mobile-first student UI and desktop admin dashboard using
-              Next.js Server Actions and PostgreSQL
-            </li>
           </ul>
         </div>
 
@@ -573,23 +507,15 @@
                 >Next.js, Node.js, Express.js, MongoDB</span
               >
             </h3>
-            <!-- <span class="r-entry-date">Client Project</span> -->
           </div>
-          <p class="r-entry-sub">
-            Ayurvedic & Plant-Based Wellness E-commerce Platform
-          </p>
           <ul>
             <li>
-              Developed a full-stack e-commerce platform for plant-based and
-              Ayurvedic wellness products using Next.js and Node.js
+              Built a full-stack Ayurvedic wellness e-commerce platform using
+              Next.js, TypeScript, Tailwind CSS, and shadcn/ui
             </li>
             <li>
-              Built REST APIs using Express.js and MongoDB for backend
+              Developed REST APIs with Express.js and MongoDB for backend
               functionality and data management
-            </li>
-            <li>
-              Developed a responsive frontend using Next.js, TypeScript,
-              Tailwind CSS, and shadcn/ui
             </li>
           </ul>
         </div>
@@ -606,20 +532,17 @@
             ><span>React.js, Next.js, Redux Toolkit, Tailwind CSS</span>
           </div>
           <div class="r-skill-group">
-            <b>Backend</b><span>Django, DRF, Node.js, Express.js</span>
-          </div>
-          <div class="r-skill-group">
-            <b>Database</b><span>PostgreSQL, MongoDB, Redis</span>
-          </div>
-          <div class="r-skill-group">
-            <b>Tools</b
-            ><span>Git, Docker, GitHub Actions, Postman, Playwright</span>
-          </div>
-          <div class="r-skill-group">
-            <b>Cloud/DevOps</b
+            <b>Backend &amp; DB</b
             ><span
-              >Azure App Service, Docker, Celery, Redis, GitHub Actions
-              (CI/CD)</span
+              >Django, DRF, Node.js, Express.js, PostgreSQL, MongoDB,
+              Redis</span
+            >
+          </div>
+          <div class="r-skill-group">
+            <b>Tools &amp; Cloud</b
+            ><span
+              >Git, Docker, GitHub Actions (CI/CD), Azure App Service, Celery,
+              Postman, Playwright</span
             >
           </div>
         </div>
@@ -630,28 +553,21 @@
 
         <div class="r-entry">
           <div class="r-entry-top">
-            <h3>Technocrats Institute of Technology &amp; Science — Bhopal</h3>
-            <span class="r-entry-date">May 2022 — Jun 2024</span>
+            <h3>
+              MCA — Technocrats Institute of Technology &amp; Science, Bhopal ·
+              CGPA 6.87
+            </h3>
+            <span class="r-entry-date">2022 — 2024</span>
           </div>
-          <p
-            class="r-entry-sub"
-            style="color: var(--text-muted); font-weight: 500"
-          >
-            Master of Computer Application (MCA) · CGPA: 6.87
-          </p>
         </div>
 
         <div class="r-entry">
           <div class="r-entry-top">
-            <h3>Makhanlal Chaturvedi National University — Bhopal</h3>
-            <span class="r-entry-date">May 2018 — Jun 2021</span>
+            <h3>
+              BCA — Makhanlal Chaturvedi National University, Bhopal · CGPA 8.02
+            </h3>
+            <span class="r-entry-date">2018 — 2021</span>
           </div>
-          <p
-            class="r-entry-sub"
-            style="color: var(--text-muted); font-weight: 500"
-          >
-            Bachelor of Computer Application (BCA) · CGPA: 8.02
-          </p>
         </div>
       </section>
     </div>
